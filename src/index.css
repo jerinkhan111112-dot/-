@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-editorial: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-nova-ink: #0A0F1C;
+  --color-nova-blue: #0055FF;
+  --color-nova-blue-dark: #0041C4;
+  --color-nova-blue-soft: #EEF4FF;
+}
+
+@layer base {
+  html, body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: #FFFFFF;
+    color: #0A0F1C;
+    overflow-x: hidden;
+  }
+
+  .font-editorial {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+
+  .font-mono-tabular {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle architectural developer grid canvas — pure white luxury, zero purple */
+.nova-grid-bg {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.nova-app-bg {
+  background-color: #F6F8FC;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.028) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.nova-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+}
+
+.nova-card-elevated {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 22px 48px -20px rgba(10, 15, 28, 0.16);
+}
+
+.no-interact-surface {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Smooth continuous headline marquee: exits left completely, re-enters from right */
+@keyframes nova-marquee {
+  0% {
+    transform: translate3d(100vw, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.nova-marquee-track {
+  display: inline-block;
+  white-space: nowrap;
+  will-change: transform;
+  animation: nova-marquee 19s linear infinite;
+}
+
+.nova-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Stop escalation red flash animations */
+@keyframes nova-red-flash-slow {
+  0%, 100% { background-color: rgba(254, 242, 242, 1); border-color: rgba(239, 68, 68, 0.5); }
+  50% { background-color: rgba(254, 202, 202, 0.92); border-color: rgba(220, 38, 38, 0.9); }
+}
+@keyframes nova-red-flash-med {
+  0%, 100% { background-color: rgba(254, 242, 242, 1); border-color: rgba(239, 68, 68, 0.7); }
+  50% { background-color: rgba(252, 165, 165, 0.95); border-color: rgba(185, 28, 28, 1); }
+}
+@keyframes nova-red-flash-fast {
+  0%, 100% { background-color: rgba(254, 226, 226, 1); border-color: rgba(220, 38, 38, 0.8); }
+  50% { background-color: rgba(239, 68, 68, 0.35); border-color: rgba(153, 27, 27, 1); }
+}
+
+.animate-red-flash-slow { animation: nova-red-flash-slow 2.2s ease-in-out infinite; }
+.animate-red-flash-med { animation: nova-red-flash-med 1.1s ease-in-out infinite; }
+.animate-red-flash-fast { animation: nova-red-flash-fast 0.48s ease-in-out infinite; }
+
+/* Google Play-style bottom sheet slide up */
+@keyframes nova-sheet-up {
+  from { transform: translate3d(0, 100%, 0); opacity: 0.6; }
+  to { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+.animate-sheet-up { animation: nova-sheet-up 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* Subtle modal entrance */
+@keyframes nova-fade-scale {
+  from { opacity: 0; transform: scale(0.97) translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+}
+.animate-fade-scale { animation: nova-fade-scale 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* Caret blink for typing animations */
+@keyframes nova-caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.animate-caret { animation: nova-caret 0.85s step-end infinite; }
+
+/* Scrollbar polish */
+.nova-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.nova-scroll::-webkit-scrollbar-track { background: transparent; }
+.nova-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+.nova-scroll::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.6); }

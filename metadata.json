@@ -1,0 +1,6 @@
+{
+  "name": "Developer NoVa.Exe",
+  "description": "Developer API platform for secure login key generation, verification, quota control, team messaging, and premium currency management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
